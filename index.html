@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo – Plataforma UX/UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR (30% Secundario) -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="Conecta Empleo">
+        <span class="brand-badge">CE</span>
+        <span class="brand-name">Conecta Empleo</span>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación entre segmentos">
+        <button class="nav-btn active" data-target="screen-1" aria-pressed="true">
+          1. Primer Empleo
+        </button>
+        <button class="nav-btn" data-target="screen-2" aria-pressed="false">
+          2. Profesionales
+        </button>
+        <button class="nav-btn" data-target="screen-3" aria-pressed="false">
+          3. Cambio de Sector
+        </button>
+      </nav>
+
+      <div class="a11y-controls" aria-label="Herramientas de accesibilidad">
+        <button id="btn-font-dec" class="a11y-btn" title="Reducir tamaño de texto" aria-label="Reducir tamaño de texto">A-</button>
+        <button id="btn-font-inc" class="a11y-btn" title="Aumentar tamaño de texto" aria-label="Aumentar tamaño de texto">A+</button>
+        <button id="btn-contrast" class="a11y-btn" title="Activar o desactivar alto contraste" aria-pressed="false">Alto Contraste</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <!-- ========================================================= -->
+    <!-- PANTALLA 1: ESTUDIANTES Y RECIÉN EGRESADOS                -->
+    <!-- ========================================================= -->
+    <section id="screen-1" class="screen active" aria-labelledby="title-s1">
+      <div class="screen-header">
+        <div>
+          <span class="segment-tag">Segmento 1 · Estudiantes y Recién Egresados</span>
+          <h1 id="title-s1">Encuentra tu primera oportunidad sin complicaciones</h1>
+          <p class="subtitle">Requisitos explicados en lenguaje sencillo, búsqueda por voz y seguimiento claro de tus postulaciones.</p>
+        </div>
+      </div>
+
+      <div class="grid-s1">
+        <!-- Columna izquierda (68%) -->
+        <div class="col-main">
+          <!-- Buscador + VUI -->
+          <div class="card search-card">
+            <label for="job-search" class="sr-only">Buscar empleos</label>
+            <div class="search-bar">
+              <input
+                type="text"
+                id="job-search"
+                placeholder="Busca por puesto, modalidad o sueldo (ej. Remoto, Diseño UX)..."
+              />
+              <button id="btn-voice" class="btn-secondary" type="button" aria-label="Activar búsqueda por voz">
+                🎤 Voz (VUI)
+              </button>
+              <button id="btn-clear-search" class="btn-ghost" type="button">Limpiar</button>
+            </div>
+            <p id="voice-status" class="helper-text" aria-live="polite">
+              Tip: Pulsa "Voz (VUI)" para simular una búsqueda hablada sin escribir.
+            </p>
+          </div>
+
+          <!-- Aviso si IA está pausada -->
+          <div id="ai-paused-banner" class="alert-banner hidden" role="status">
+            <strong>Recomendaciones automáticas pausadas:</strong> Estás viendo todas las vacantes sin ordenamiento por IA. Puedes reactivarla en el panel "Control IA".
+          </div>
+
+          <!-- Tarjetas de empleo -->
+          <div id="jobs-list" class="jobs-list">
+            <article class="card job-card" data-keywords="asistente soporte ti remoto tecnico">
+              <div class="job-top">
+                <div>
+                  <span class="ai-match-badge">Recomendado por IA · 94% afín</span>
+                  <h2>Asistente de Soporte TI</h2>
+                  <p class="job-meta"><strong>S/ 1,500</strong> · Remoto · Jornada completa</p>
+                </div>
+                <button class="btn-accent btn-apply" data-job="Asistente de Soporte TI">Postular</button>
+              </div>
+              <div class="job-req">
+                <strong>Requisitos en lenguaje sencillo:</strong>
+                <ul>
+                  <li>Estar cursando últimos ciclos o egresado de sistemas/computación.</li>
+                  <li>Saber resolver dudas básicas de PC e internet (no necesitas experiencia previa).</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card job-card" data-keywords="practicante diseno ux hibrido estudiante">
+              <div class="job-top">
+                <div>
+                  <span class="ai-match-badge">Recomendado por IA · 91% afín</span>
+                  <h2>Practicante de Diseño UX</h2>
+                  <p class="job-meta"><strong>S/ 1,200</strong> · Híbrido · 30 horas/semana</p>
+                </div>
+                <button class="btn-accent btn-apply" data-job="Practicante de Diseño UX">Postular</button>
+              </div>
+              <div class="job-req">
+                <strong>Requisitos en lenguaje sencillo:</strong>
+                <ul>
+                  <li>Estudiante universitario con interés en crear pantallas fáciles de usar.</li>
+                  <li>Conocimiento básico de bocetos o prototipos (te capacitamos en el puesto).</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card job-card" data-keywords="auxiliar administrativo presencial excel">
+              <div class="job-top">
+                <div>
+                  <span class="ai-match-badge">Recomendado por IA · 86% afín</span>
+                  <h2>Auxiliar Administrativo</h2>
+                  <p class="job-meta"><strong>S/ 1,400</strong> · Presencial (Lima Centro) · Jornada completa</p>
+                </div>
+                <button class="btn-accent btn-apply" data-job="Auxiliar Administrativo">Postular</button>
+              </div>
+              <div class="job-req">
+                <strong>Requisitos en lenguaje sencillo:</strong>
+                <ul>
+                  <li>Organización de documentos digitales y manejo básico de hojas de cálculo.</li>
+                  <li>No se requiere título universitario ni experiencia previa.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Columna derecha (32%) -->
+        <aside class="col-side">
+          <!-- Estado de postulación -->
+          <div class="card">
+            <div class="card-header-navy">
+              <h3>Estado de postulación</h3>
+            </div>
+            <div class="card-body">
+              <p class="small-label">Última vacante: <strong id="tracker-job">Practicante de Diseño UX</strong></p>
+              <div class="stepper" role="list" aria-label="Progreso de postulación">
+                <div class="step completed" id="step-1" role="listitem">
+                  <span class="step-dot">1</span>
+                  <div>
+                    <strong>Enviado</strong>
+                    <small>CV recibido correctamente</small>
+                  </div>
+                </div>
+                <div class="step active" id="step-2" role="listitem">
+                  <span class="step-dot">2</span>
+                  <div>
+                    <strong>En revisión</strong>
+                    <small>Equipo de selección evaluando</small>
+                  </div>
+                </div>
+                <div class="step" id="step-3" role="listitem">
+                  <span class="step-dot">3</span>
+                  <div>
+                    <strong>Entrevista</strong>
+                    <small>Pendiente de programación</small>
+                  </div>
+                </div>
+              </div>
+              <button id="btn-advance-step" class="btn-outline full-width" type="button">
+                Simular siguiente avance
+              </button>
+            </div>
+          </div>
+
+          <!-- Control IA -->
+          <div class="card">
+            <div class="card-header-navy">
+              <h3>Control IA</h3>
+            </div>
+            <div class="card-body">
+              <p class="small-text">
+                Estado actual: <strong id="ai-state-label" class="status-on">Activa</strong>
+              </p>
+              <p class="small-text" id="ai-criteria-summary">
+                Criterios: Sin experiencia · Modalidad: Todas · Sueldo mín: S/ 1,200.
+              </p>
+
+              <div class="btn-stack">
+                <button id="btn-edit-criteria" class="btn-secondary full-width" type="button">
+                  Editar criterios de recomendación
+                </button>
+                <button id="btn-toggle-ai" class="btn-outline-danger full-width" type="button">
+                  Desactivar IA
+                </button>
+              </div>
+
+              <!-- Panel oculto para editar criterios -->
+              <form id="criteria-form" class="criteria-form hidden">
+                <label for="crit-modality">Modalidad preferida:</label>
+                <select id="crit-modality">
+                  <option value="Todas">Todas</option>
+                  <option value="Remoto">Solo Remoto</option>
+                  <option value="Híbrido">Híbrido</option>
+                  <option value="Presencial">Presencial</option>
+                </select>
+
+                <label for="crit-salary">Sueldo mínimo (S/):</label>
+                <input type="number" id="crit-salary" value="1200" step="100" min="1000" />
+
+                <button type="submit" class="btn-accent full-width">Guardar criterios</button>
+              </form>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 2: PROFESIONALES CON EXPERIENCIA                 -->
+    <!-- ========================================================= -->
+    <section id="screen-2" class="screen" aria-labelledby="title-s2">
+      <div class="screen-header">
+        <div>
+          <span class="segment-tag">Segmento 2 · Profesionales con Experiencia</span>
+          <h1 id="title-s2">Compara ofertas, controla fechas límite y decide con datos</h1>
+          <p class="subtitle">Requisitos indispensables visibles antes de postular y asistente conversacional transparente.</p>
+        </div>
+      </div>
+
+      <div class="grid-s2">
+        <!-- Columna izquierda: Comparador + Vacantes guardadas -->
+        <div class="col-main">
+          <!-- Comparador lado a lado -->
+          <div class="card">
+            <div class="card-header-navy flex-between">
+              <h3>Comparador lado a lado de ofertas</h3>
+              <span class="pill-light">Requisitos verificables</span>
+            </div>
+            <div class="card-body">
+              <div class="compare-selectors">
+                <div class="select-group">
+                  <label for="select-offer-a">Oferta A:</label>
+                  <select id="select-offer-a"></select>
+                </div>
+                <div class="select-group">
+                  <label for="select-offer-b">Oferta B:</label>
+                  <select id="select-offer-b"></select>
+                </div>
+                <button id="btn-compare" class="btn-accent" type="button">Comparar</button>
+              </div>
+
+              <div class="table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th>Criterio</th>
+                      <th id="th-offer-a">Oferta A</th>
+                      <th id="th-offer-b">Oferta B</th>
+                    </tr>
+                  </thead>
+                  <tbody id="compare-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vacantes guardadas con alertas -->
+          <div class="card">
+            <div class="card-header-navy">
+              <h3>Vacantes guardadas y alertas de vencimiento</h3>
+            </div>
+            <div class="card-body">
+              <div class="saved-list">
+                <div class="saved-item urgent">
+                  <div>
+                    <strong>Líder Técnico Frontend · TechAndes</strong>
+                    <p class="small-text">S/ 7,500 · Remoto · Planilla completa</p>
+                  </div>
+                  <div class="saved-actions">
+                    <span class="deadline-badge urgent">Vence mañana (11 Dic)</span>
+                    <button class="btn-accent btn-sm btn-apply" data-job="Líder Técnico Frontend">Postular</button>
+                  </div>
+                </div>
+
+                <div class="saved-item warning">
+                  <div>
+                    <strong>Product Manager Senior · FinNova</strong>
+                    <p class="small-text">S/ 9,200 · Híbrido (San Isidro) · Bono anual</p>
+                  </div>
+                  <div class="saved-actions">
+                    <span class="deadline-badge warning">Vence en 3 días</span>
+                    <button class="btn-accent btn-sm btn-apply" data-job="Product Manager Senior">Postular</button>
+                  </div>
+                </div>
+
+                <div class="saved-item ok">
+                  <div>
+                    <strong>Arquitecto Cloud · DataCorp</strong>
+                    <p class="small-text">S/ 10,500 · Remoto · Seguro EPS 100%</p>
+                  </div>
+                  <div class="saved-actions">
+                    <span class="deadline-badge ok">Vence en 9 días</span>
+                    <button class="btn-accent btn-sm btn-apply" data-job="Arquitecto Cloud">Postular</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Chat IA con controles visibles -->
+        <aside class="col-side">
+          <div id="chat-reopen-box" class="card hidden">
+            <div class="card-body center-text">
+              <p class="small-text">El asistente conversacional está cerrado.</p>
+              <button id="btn-reopen-chat" class="btn-secondary full-width" type="button">
+                Abrir Asistente IA
+              </button>
+            </div>
+          </div>
+
+          <div id="chat-panel" class="card chat-card">
+            <div class="card-header-navy flex-between">
+              <h3>Chat IA · Asistente de Vacantes</h3>
+              <button id="btn-close-chat" class="btn-close-light" type="button" title="Cerrar asistente">
+                Cerrar asistente ✕
+              </button>
+            </div>
+
+            <div class="chat-controls-bar">
+              <button id="btn-chat-source" class="btn-chip" type="button">Ver fuente del dato</button>
+              <button id="btn-chat-clear" class="btn-chip" type="button">Borrar historial</button>
+            </div>
+
+            <div id="chat-source-box" class="source-box hidden" role="note">
+              <strong>Fuente verificable:</strong> Datos extraídos directamente de las fichas oficiales publicadas por TechAndes, FinNova y DataCorp (actualizado hoy).
+            </div>
+
+            <div id="chat-messages" class="chat-messages" aria-live="polite">
+              <div class="msg bot">
+                Hola, soy tu asistente IA. Pregúntame sobre sueldos, requisitos indispensables o beneficios de las ofertas comparadas.
+              </div>
+            </div>
+
+            <div class="quick-prompts">
+              <button class="prompt-pill" data-q="¿Cuál oferta paga mejor?">¿Cuál paga mejor?</button>
+              <button class="prompt-pill" data-q="¿Qué requisito indispensable piden?">Requisitos clave</button>
+            </div>
+
+            <form id="chat-form" class="chat-input-row">
+              <label for="chat-input" class="sr-only">Escribe tu consulta</label>
+              <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." required />
+              <button type="submit" class="btn-accent">Enviar</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 3: PERSONAS QUE CAMBIAN DE SECTOR LABORAL        -->
+    <!-- ========================================================= -->
+    <section id="screen-3" class="screen" aria-labelledby="title-s3">
+      <div class="screen-header">
+        <div>
+          <span class="segment-tag">Segmento 3 · Cambio de Sector Laboral</span>
+          <h1 id="title-s3">Descubre cómo tus habilidades abren puertas en nuevos rubros</h1>
+          <p class="subtitle">Cursos prácticos para cerrar brechas, glosario sin tecnicismos y mapeador de habilidades controlado por ti.</p>
+        </div>
+      </div>
+
+      <div class="grid-s3">
+        <!-- Columna izquierda: Cursos + Glosario -->
+        <div class="col-main">
+          <!-- Cursos recomendados -->
+          <div class="card">
+            <div class="card-header-navy">
+              <h3>Cursos recomendados para cerrar brechas</h3>
+            </div>
+            <div class="card-body courses-list">
+              <div class="course-item">
+                <div class="course-info">
+                  <h4>Fundamentos de Análisis de Datos con Excel y SQL</h4>
+                  <p class="small-text">Cierra la brecha para pasar de Administración o Ventas a Analista de Negocios.</p>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+                    <span class="progress-text">65% completado</span>
+                  </div>
+                </div>
+                <button class="btn-accent btn-enroll" data-course="Fundamentos de Análisis de Datos">Inscribirme</button>
+              </div>
+
+              <div class="course-item">
+                <div class="course-info">
+                  <h4>Gestión Ágil de Proyectos (Scrum desde cero)</h4>
+                  <p class="small-text">Ideal si coordinas equipos en otros sectores y quieres entrar a tecnología.</p>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width: 20%;"></div></div>
+                    <span class="progress-text">20% completado</span>
+                  </div>
+                </div>
+                <button class="btn-accent btn-enroll" data-course="Gestión Ágil de Proyectos">Inscribirme</button>
+              </div>
+
+              <div class="course-item">
+                <div class="course-info">
+                  <h4>Atención al Cliente Digital y CRM</h4>
+                  <p class="small-text">Convierte tu experiencia presencial en soporte remoto para empresas SaaS.</p>
+                  <div class="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                    <span class="progress-text">Nuevo · 0%</span>
+                  </div>
+                </div>
+                <button class="btn-accent btn-enroll" data-course="Atención al Cliente Digital y CRM">Inscribirme</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glosario rápido interactivo -->
+          <div class="card">
+            <div class="card-header-navy">
+              <h3>Glosario rápido (sin tecnicismos)</h3>
+            </div>
+            <div class="card-body">
+              <p class="small-text">Haz clic en cualquier término que veas en las ofertas para leer su significado simple:</p>
+              <div class="glossary-chips" id="glossary-chips">
+                <button class="glossary-btn active" data-term="KPI">KPI</button>
+                <button class="glossary-btn" data-term="Scrum">Scrum</button>
+                <button class="glossary-btn" data-term="CRM">CRM</button>
+                <button class="glossary-btn" data-term="UX">UX</button>
+                <button class="glossary-btn" data-term="Onboarding">Onboarding</button>
+              </div>
+              <div id="glossary-output" class="glossary-output" aria-live="polite">
+                <strong>KPI (Indicador Clave de Desempeño):</strong> Es simplemente un número o meta que la empresa usa para medir si un trabajo va bien (por ejemplo, cantidad de clientes atendidos al mes).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Mapeador de Habilidades Transferibles con IA -->
+        <aside class="col-side">
+          <div class="card">
+            <div class="card-header-navy">
+              <h3>Mapeador de Habilidades Transferibles (IA)</h3>
+            </div>
+            <div class="card-body">
+              <p class="small-text">
+                <strong>Tú tienes el control:</strong> Elimina o agrega habilidades para recalcular en tiempo real qué sectores son compatibles contigo.
+              </p>
+
+              <div class="skills-label">Tus habilidades detectadas (clic en × para quitar):</div>
+              <div id="active-skills" class="skills-tags"></div>
+
+              <form id="add-skill-form" class="add-skill-row">
+                <label for="new-skill-select" class="sr-only">Agregar habilidad</label>
+                <select id="new-skill-select">
+                  <option value="">+ Agregar otra habilidad...</option>
+                  <option value="Atención al cliente">Atención al cliente</option>
+                  <option value="Excel avanzado">Excel avanzado</option>
+                  <option value="Liderazgo de equipos">Liderazgo de equipos</option>
+                  <option value="Redacción y comunicación">Redacción y comunicación</option>
+                  <option value="Resolución de problemas">Resolución de problemas</option>
+                  <option value="Diseño visual">Diseño visual</option>
+                </select>
+                <button type="submit" class="btn-secondary">Agregar</button>
+              </form>
+
+              <hr class="divider" />
+
+              <div class="skills-label">Sectores compatibles sugeridos por la IA:</div>
+              <div id="sector-results" class="sector-results" aria-live="polite"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE CONFIRMACIÓN (Visibilidad del estado del sistema) -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-icon">✓</div>
+      <h2 id="modal-title">¡CV enviado correctamente!</h2>
+      <p id="modal-message">Tu postulación ha sido registrada con éxito. Puedes seguir su avance en el panel de Estado de postulación.</p>
+      <div class="modal-actions">
+        <button id="btn-close-modal" class="btn-accent" type="button">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
